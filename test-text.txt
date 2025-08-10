@@ -1,0 +1,5 @@
+﻿The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English alphabet at least once. It is commonly used for testing typewriters, computer keyboards, and printers. The phrase has been used since the early 1900s and remains popular today.
+
+Many variations of this sentence exist, but the original version is the most widely recognized. Some people prefer longer versions that include more complex vocabulary and grammatical structures. However, the simple elegance of the original makes it perfect for basic testing purposes.
+
+In the digital age, this sentence continues to serve its purpose well. Software developers use it to test text rendering, font display, and character encoding. Writers and editors employ it to check the appearance of different typefaces and layouts.

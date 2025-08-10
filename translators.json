@@ -1,0 +1,24 @@
+{
+  "Translators": [
+    {
+      "Name": "Cambridge Dictionary",
+      "Url": "https://dictionary.cambridge.org/dictionary/english/{word}",
+      "IsDefault": true
+    },
+    {
+      "Name": "Google Translate",
+      "Url": "https://translate.google.com/?sl=en&tl=ru&text={word}&op=translate",
+      "IsDefault": false
+    },
+    {
+      "Name": "Multitran",
+      "Url": "https://www.multitran.com/m.exe?l1=1&l2=2&s={word}",
+      "IsDefault": false
+    },
+    {
+      "Name": "Reverso",
+      "Url": "https://dictionary.reverso.net/english-russian/{word}",
+      "IsDefault": false
+    }
+  ]
+}

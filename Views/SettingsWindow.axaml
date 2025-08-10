@@ -1,0 +1,117 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:EnglishTextAnalyzer.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="400"
+        x:Class="EnglishTextAnalyzer.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="Настройки"
+        Width="500" Height="400"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="Margin" Value="5"/>
+      <Setter Property="Padding" Value="15,8"/>
+      <Setter Property="MinWidth" Value="100"/>
+    </Style>
+
+    <Style Selector="TextBlock.header">
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Margin" Value="0,10,0,5"/>
+    </Style>
+
+    <Style Selector="ComboBox">
+      <Setter Property="Margin" Value="0,5"/>
+      <Setter Property="MinWidth" Value="200"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+
+    <TextBlock Grid.Row="0" Text="Настройки программы"
+               FontSize="18" FontWeight="Bold"
+               HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+
+    <ScrollViewer Grid.Row="1">
+      <StackPanel>
+
+
+        <TextBlock Classes="header" Text="Переводчики"/>
+
+        <TextBlock Text="Переводчик по умолчанию:" Margin="0,5"/>
+        <ComboBox ItemsSource="{Binding AvailableTranslators}"
+                  SelectedItem="{Binding SelectedTranslator, Mode=TwoWay}"
+                  DisplayMemberBinding="{Binding Name}"/>
+
+        <TextBlock Text="Доступные переводчики:" Margin="0,15,0,5"/>
+        <ListBox ItemsSource="{Binding AvailableTranslators}"
+                 Height="150" BorderBrush="LightGray" BorderThickness="1">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                  <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                  <TextBlock Text="{Binding Url}" FontSize="10"
+                             Foreground="Gray" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1" Text="По умолчанию"
+                           FontSize="10" Foreground="Green"
+                           IsVisible="{Binding IsDefault}"
+                           VerticalAlignment="Center"/>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+
+        <TextBlock Classes="header" Text="Дополнительные настройки"/>
+
+        <CheckBox Content="Автоматически обрабатывать текст при загрузке"
+                  Margin="0,5"/>
+
+        <CheckBox Content="Сохранять историю обработанных файлов"
+                  Margin="0,5"/>
+
+        <StackPanel Orientation="Horizontal" Margin="0,10">
+          <TextBlock Text="Размер буфера для чтения файлов:"
+                     VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <NumericUpDown Value="8192" Minimum="1024" Maximum="65536"
+                         Increment="1024" FormatString="N0"/>
+          <TextBlock Text="байт" VerticalAlignment="Center" Margin="5,0"/>
+        </StackPanel>
+
+      </StackPanel>
+    </ScrollViewer>
+
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal"
+                HorizontalAlignment="Right" Margin="0,20,0,0">
+
+      <Button Content="Сброс" Command="{Binding ResetCommand}"
+              Background="Orange" Foreground="White"/>
+
+      <Button Content="Отмена" Command="{Binding CancelCommand}"/>
+
+      <Button Content="Сохранить" Command="{Binding SaveCommand}"
+              Background="Green" Foreground="White"/>
+    </StackPanel>
+
+  </Grid>
+</Window>
